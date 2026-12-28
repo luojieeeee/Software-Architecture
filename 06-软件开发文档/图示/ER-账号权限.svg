@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1036 444" width="1036" height="444" role="img" aria-labelledby="title description">
+  <title id="title">账号、手机号验证及权限 E-R 图</title>
+  <desc id="description">手机号验证挑战与会员档案，匹配手机号，0..N 对 0..1。会员档案与系统账号，绑定，0..1 对 0..N。门店与系统账号，归属，0..1 对 0..N。系统角色与账号角色分配，授予，1 对 0..N。账号角色分配与系统账号，分配，0..N 对 1。系统角色与角色权限，配置，1 对 0..N。</desc>
+  <rect width="1036" height="444" fill="#ffffff"/>
+  <g stroke="#436078" stroke-width="1.6" fill="none">
+    <line x1="216" y1="52" x2="271" y2="52"/>
+    <line x1="363" y1="52" x2="418" y2="52"/>
+    <line x1="588.941" y1="82" x2="692.906" y2="125.965"/>
+    <line x1="745.094" y1="148.035" x2="849.059" y2="192"/>
+    <line x1="920" y1="82" x2="920" y2="111.5"/>
+    <line x1="920" y1="162.5" x2="920" y2="192"/>
+    <line x1="216" y1="222" x2="271" y2="222"/>
+    <line x1="363" y1="222" x2="418" y2="222"/>
+    <line x1="618" y1="222" x2="673" y2="222"/>
+    <line x1="765" y1="222" x2="820" y2="222"/>
+    <line x1="116" y1="252" x2="116" y2="281.5"/>
+    <line x1="116" y1="332.5" x2="116" y2="362"/>
+  </g>
+  <g stroke="#436078" stroke-width="1.6" fill="#eff5fa">
+    <polygon points="271,52 317,26.5 363,52 317,77.5"/>
+    <polygon points="673,137 719,111.5 765,137 719,162.5"/>
+    <polygon points="874,137 920,111.5 966,137 920,162.5"/>
+    <polygon points="271,222 317,196.5 363,222 317,247.5"/>
+    <polygon points="673,222 719,196.5 765,222 719,247.5"/>
+    <polygon points="70,307 116,281.5 162,307 116,332.5"/>
+  </g>
+  <g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" text-anchor="middle" fill="#22384c">
+    <text x="317" y="56.5" font-size="14">匹配手机号</text>
+    <text x="243.5" y="46" font-size="13" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="4">0..N</text>
+    <text x="390.5" y="46" font-size="13" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="4">0..1</text>
+    <text x="719" y="141.5" font-size="14">绑定</text>
+    <text x="644.818" y="98.772" font-size="13" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="4">0..1</text>
+    <text x="800.971" y="164.807" font-size="13" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="4">0..N</text>
+    <text x="920" y="141.5" font-size="14">归属</text>
+    <text x="945" y="100.75" font-size="13" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="4">0..1</text>
+    <text x="945" y="181.25" font-size="13" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="4">0..N</text>
+    <text x="317" y="226.5" font-size="14">授予</text>
+    <text x="243.5" y="216" font-size="13" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="4">1</text>
+    <text x="390.5" y="216" font-size="13" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="4">0..N</text>
+    <text x="719" y="226.5" font-size="14">分配</text>
+    <text x="645.5" y="216" font-size="13" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="4">0..N</text>
+    <text x="792.5" y="216" font-size="13" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="4">1</text>
+    <text x="116" y="311.5" font-size="14">配置</text>
+    <text x="141" y="270.75" font-size="13" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="4">1</text>
+    <text x="141" y="351.25" font-size="13" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="4">0..N</text>
+  </g>
+  <g>
+    <rect x="16" y="22" width="200" height="60" fill="#ffffff" stroke="#38536d" stroke-width="1.6"/>
+    <text x="116" y="48" fill="#18334c" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="bold">手机号验证挑战</text>
+    <text x="116" y="68" fill="#40566d" text-anchor="middle" font-family="Consolas, monospace" font-size="13">t_ops_phone_code</text>
+  </g>
+  <g>
+    <rect x="418" y="22" width="200" height="60" fill="#ffffff" stroke="#38536d" stroke-width="1.6"/>
+    <text x="518" y="48" fill="#18334c" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="bold">会员档案</text>
+    <text x="518" y="68" fill="#40566d" text-anchor="middle" font-family="Consolas, monospace" font-size="13">t_mbr_member</text>
+  </g>
+  <g>
+    <rect x="820" y="22" width="200" height="60" fill="#ffffff" stroke="#38536d" stroke-width="1.6"/>
+    <text x="920" y="48" fill="#18334c" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="bold">门店</text>
+    <text x="920" y="68" fill="#40566d" text-anchor="middle" font-family="Consolas, monospace" font-size="13">t_st_store</text>
+  </g>
+  <g>
+    <rect x="16" y="192" width="200" height="60" fill="#ffffff" stroke="#38536d" stroke-width="1.6"/>
+    <text x="116" y="218" fill="#18334c" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="bold">系统角色</text>
+    <text x="116" y="238" fill="#40566d" text-anchor="middle" font-family="Consolas, monospace" font-size="13">t_sys_role</text>
+  </g>
+  <g>
+    <rect x="418" y="192" width="200" height="60" fill="#ffffff" stroke="#38536d" stroke-width="1.6"/>
+    <text x="518" y="218" fill="#18334c" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="bold">账号角色分配</text>
+    <text x="518" y="238" fill="#40566d" text-anchor="middle" font-family="Consolas, monospace" font-size="13">t_sys_user_role</text>
+  </g>
+  <g>
+    <rect x="820" y="192" width="200" height="60" fill="#ffffff" stroke="#38536d" stroke-width="1.6"/>
+    <text x="920" y="218" fill="#18334c" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="bold">系统账号</text>
+    <text x="920" y="238" fill="#40566d" text-anchor="middle" font-family="Consolas, monospace" font-size="13">t_sys_user</text>
+  </g>
+  <g>
+    <rect x="16" y="362" width="200" height="60" fill="#ffffff" stroke="#38536d" stroke-width="1.6"/>
+    <text x="116" y="388" fill="#18334c" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="bold">角色权限</text>
+    <text x="116" y="408" fill="#40566d" text-anchor="middle" font-family="Consolas, monospace" font-size="13">t_sys_role_perm</text>
+  </g>
+</svg>

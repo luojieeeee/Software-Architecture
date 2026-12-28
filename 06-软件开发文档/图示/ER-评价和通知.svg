@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1036 274" width="1036" height="274" role="img" aria-labelledby="title description">
+  <title id="title">服务评价与顾客通知 E-R 图</title>
+  <desc id="description">预约／现场服务订单与服务评价，评价，1 对 0..1。服务评价与技师，获评，0..N 对 1。会员档案与服务评价，提交，0..1 对 0..N。排队票与会员档案，取号，0..N 对 0..1。会员档案与站内消息，接收，1 对 0..N。</desc>
+  <rect width="1036" height="274" fill="#ffffff"/>
+  <g stroke="#436078" stroke-width="1.6" fill="none">
+    <line x1="216" y1="52" x2="271" y2="52"/>
+    <line x1="363" y1="52" x2="418" y2="52"/>
+    <line x1="618" y1="52" x2="673" y2="52"/>
+    <line x1="765" y1="52" x2="820" y2="52"/>
+    <line x1="518" y1="192" x2="518" y2="162.5"/>
+    <line x1="518" y1="111.5" x2="518" y2="82"/>
+    <line x1="216" y1="222" x2="271" y2="222"/>
+    <line x1="363" y1="222" x2="418" y2="222"/>
+    <line x1="618" y1="222" x2="673" y2="222"/>
+    <line x1="765" y1="222" x2="820" y2="222"/>
+  </g>
+  <g stroke="#436078" stroke-width="1.6" fill="#eff5fa">
+    <polygon points="271,52 317,26.5 363,52 317,77.5"/>
+    <polygon points="673,52 719,26.5 765,52 719,77.5"/>
+    <polygon points="472,137 518,111.5 564,137 518,162.5"/>
+    <polygon points="271,222 317,196.5 363,222 317,247.5"/>
+    <polygon points="673,222 719,196.5 765,222 719,247.5"/>
+  </g>
+  <g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" text-anchor="middle" fill="#22384c">
+    <text x="317" y="56.5" font-size="14">评价</text>
+    <text x="243.5" y="46" font-size="13" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="4">1</text>
+    <text x="390.5" y="46" font-size="13" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="4">0..1</text>
+    <text x="719" y="56.5" font-size="14">获评</text>
+    <text x="645.5" y="46" font-size="13" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="4">0..N</text>
+    <text x="792.5" y="46" font-size="13" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="4">1</text>
+    <text x="518" y="141.5" font-size="14">提交</text>
+    <text x="543" y="181.25" font-size="13" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="4">0..1</text>
+    <text x="543" y="100.75" font-size="13" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="4">0..N</text>
+    <text x="317" y="226.5" font-size="14">取号</text>
+    <text x="243.5" y="216" font-size="13" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="4">0..N</text>
+    <text x="390.5" y="216" font-size="13" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="4">0..1</text>
+    <text x="719" y="226.5" font-size="14">接收</text>
+    <text x="645.5" y="216" font-size="13" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="4">1</text>
+    <text x="792.5" y="216" font-size="13" font-weight="bold" paint-order="stroke" stroke="#ffffff" stroke-width="4">0..N</text>
+  </g>
+  <g>
+    <rect x="16" y="22" width="200" height="60" fill="#ffffff" stroke="#38536d" stroke-width="1.6"/>
+    <text x="116" y="48" fill="#18334c" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="bold">预约／现场服务订单</text>
+    <text x="116" y="68" fill="#40566d" text-anchor="middle" font-family="Consolas, monospace" font-size="13">t_ap_appointment</text>
+  </g>
+  <g>
+    <rect x="418" y="22" width="200" height="60" fill="#ffffff" stroke="#38536d" stroke-width="1.6"/>
+    <text x="518" y="48" fill="#18334c" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="bold">服务评价</text>
+    <text x="518" y="68" fill="#40566d" text-anchor="middle" font-family="Consolas, monospace" font-size="13">t_br_barber_review</text>
+  </g>
+  <g>
+    <rect x="820" y="22" width="200" height="60" fill="#ffffff" stroke="#38536d" stroke-width="1.6"/>
+    <text x="920" y="48" fill="#18334c" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="bold">技师</text>
+    <text x="920" y="68" fill="#40566d" text-anchor="middle" font-family="Consolas, monospace" font-size="13">t_br_barber</text>
+  </g>
+  <g>
+    <rect x="16" y="192" width="200" height="60" fill="#ffffff" stroke="#38536d" stroke-width="1.6"/>
+    <text x="116" y="218" fill="#18334c" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="bold">排队票</text>
+    <text x="116" y="238" fill="#40566d" text-anchor="middle" font-family="Consolas, monospace" font-size="13">t_que_ticket</text>
+  </g>
+  <g>
+    <rect x="418" y="192" width="200" height="60" fill="#ffffff" stroke="#38536d" stroke-width="1.6"/>
+    <text x="518" y="218" fill="#18334c" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="bold">会员档案</text>
+    <text x="518" y="238" fill="#40566d" text-anchor="middle" font-family="Consolas, monospace" font-size="13">t_mbr_member</text>
+  </g>
+  <g>
+    <rect x="820" y="192" width="200" height="60" fill="#ffffff" stroke="#38536d" stroke-width="1.6"/>
+    <text x="920" y="218" fill="#18334c" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="bold">站内消息</text>
+    <text x="920" y="238" fill="#40566d" text-anchor="middle" font-family="Consolas, monospace" font-size="13">t_ops_notice</text>
+  </g>
+</svg>

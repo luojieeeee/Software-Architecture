@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 924 532" width="924" height="532" role="img" aria-labelledby="title description">
+  <title id="title">剪爱门店运营用例图</title>
+  <desc id="description">技师关联现场取号、叫号和服务记录。店长关联本店预约、排队、服务、异常时段、收退款、交班和报表。管理员关联运营用例及门店、账号和服务项目维护。</desc>
+  <defs>
+    <g id="actor" fill="none" stroke="#263e54" stroke-width="2" stroke-linecap="round">
+      <circle cx="0" cy="-21" r="8"/>
+      <path d="M 0 -13 V 8 M -15 -5 H 15 M 0 8 L -13 23 M 0 8 L 13 23"/>
+    </g>
+  </defs>
+  <rect width="924" height="532" fill="#ffffff"/>
+  <rect x="207" y="12" width="510" height="508" fill="#f8fafc" stroke="#60758a" stroke-width="1.5"/>
+  <g stroke="#3d5970" stroke-width="1.5">
+    <line x1="113" y1="116" x2="322" y2="72"/>
+    <line x1="117" y1="124" x2="322" y2="124"/>
+    <line x1="113" y1="132" x2="322" y2="176"/>
+    <line x1="812" y1="258" x2="602" y2="72"/>
+    <line x1="806" y1="264" x2="602" y2="124"/>
+    <line x1="802" y1="270" x2="602" y2="176"/>
+    <line x1="799" y1="276" x2="602" y2="228"/>
+    <line x1="798" y1="283" x2="602" y2="280"/>
+    <line x1="799" y1="290" x2="602" y2="332"/>
+    <line x1="802" y1="297" x2="602" y2="384"/>
+    <line x1="805" y1="304" x2="602" y2="436"/>
+    <line x1="109" y1="417" x2="322" y2="228"/>
+    <line x1="115" y1="423" x2="322" y2="280"/>
+    <line x1="119" y1="429" x2="322" y2="332"/>
+    <line x1="122" y1="435" x2="322" y2="384"/>
+    <line x1="123" y1="442" x2="322" y2="436"/>
+    <line x1="122" y1="449" x2="322" y2="488"/>
+  </g>
+  <g fill="#ffffff" stroke="#38536d" stroke-width="1.5">
+    <ellipse cx="462" cy="72" rx="140" ry="19"/>
+    <ellipse cx="462" cy="124" rx="140" ry="19"/>
+    <ellipse cx="462" cy="176" rx="140" ry="19"/>
+    <ellipse cx="462" cy="228" rx="140" ry="19"/>
+    <ellipse cx="462" cy="280" rx="140" ry="19"/>
+    <ellipse cx="462" cy="332" rx="140" ry="19"/>
+    <ellipse cx="462" cy="384" rx="140" ry="19"/>
+    <ellipse cx="462" cy="436" rx="140" ry="19"/>
+    <ellipse cx="462" cy="488" rx="140" ry="19"/>
+  </g>
+  <use href="#actor" x="85" y="124"/>
+  <use href="#actor" x="842" y="283"/>
+  <use href="#actor" x="85" y="442"/>
+  <g font-family="'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" text-anchor="middle" fill="#1b3146" font-size="17">
+    <text x="462" y="40" font-size="20" font-weight="bold">剪爱预约与门店运营系统</text>
+    <text x="85" y="173">技师</text>
+    <text x="842" y="333">店长</text>
+    <text x="85" y="490">系统管理员</text>
+    <text x="462" y="78">登记现场顾客与取号</text>
+    <text x="462" y="130">按顺序叫号与服务</text>
+    <text x="462" y="182">查看当天服务记录</text>
+    <text x="462" y="234">处理门店预约</text>
+    <text x="462" y="286">登记停业与技师请假</text>
+    <text x="462" y="338">确认收款与办理退款</text>
+    <text x="462" y="390">交班核账与导出流水</text>
+    <text x="462" y="442">查看经营报表</text>
+    <text x="462" y="494">维护门店、账号与服务项目</text>
+  </g>
+</svg>

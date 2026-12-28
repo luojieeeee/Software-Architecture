@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1036 468" width="1036" height="468" role="img" aria-labelledby="title description">
+  <title id="title">剪爱数据库分组图</title>
+  <desc id="description">剪爱数据库的 29 张应用表按门店和服务项目、预约和现场服务、会员和储值、运营和报表、账号和权限、异步消息分为六组。</desc>
+  <rect width="1036" height="468" fill="#ffffff"/>
+  <g>
+    <rect x="16" y="16" width="330" height="209" fill="#f8fafc" stroke="#60758a" stroke-width="1.5"/>
+    <rect x="17" y="17" width="328" height="39" fill="#e9f0f7"/>
+    <text x="32" y="42" fill="#18334c" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="bold">门店和服务项目（5 张）</text>
+    <text x="32" y="77" fill="#283f55" font-family="Consolas, monospace" font-size="15">t_st_store</text>
+    <text x="32" y="98" fill="#283f55" font-family="Consolas, monospace" font-size="15">t_br_barber</text>
+    <text x="32" y="119" fill="#283f55" font-family="Consolas, monospace" font-size="15">t_br_schedule</text>
+    <text x="32" y="140" fill="#283f55" font-family="Consolas, monospace" font-size="15">t_sv_category</text>
+    <text x="32" y="161" fill="#283f55" font-family="Consolas, monospace" font-size="15">t_sv_service_item</text>
+  </g>
+  <g>
+    <rect x="353" y="16" width="330" height="209" fill="#f8fafc" stroke="#60758a" stroke-width="1.5"/>
+    <rect x="354" y="17" width="328" height="39" fill="#e9f0f7"/>
+    <text x="369" y="42" fill="#18334c" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="bold">预约和现场服务（5 张）</text>
+    <text x="369" y="77" fill="#283f55" font-family="Consolas, monospace" font-size="15">t_ap_appointment</text>
+    <text x="369" y="98" fill="#283f55" font-family="Consolas, monospace" font-size="15">t_apt_payment_order</text>
+    <text x="369" y="119" fill="#283f55" font-family="Consolas, monospace" font-size="15">t_que_ticket</text>
+    <text x="369" y="140" fill="#283f55" font-family="Consolas, monospace" font-size="15">t_que_service_record</text>
+    <text x="369" y="161" fill="#283f55" font-family="Consolas, monospace" font-size="15">t_br_barber_review</text>
+  </g>
+  <g>
+    <rect x="690" y="16" width="330" height="209" fill="#f8fafc" stroke="#60758a" stroke-width="1.5"/>
+    <rect x="691" y="17" width="328" height="39" fill="#e9f0f7"/>
+    <text x="706" y="42" fill="#18334c" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="bold">会员和储值（7 张）</text>
+    <text x="706" y="77" fill="#283f55" font-family="Consolas, monospace" font-size="15">t_mbr_member</text>
+    <text x="706" y="98" fill="#283f55" font-family="Consolas, monospace" font-size="15">t_mbr_account</text>
+    <text x="706" y="119" fill="#283f55" font-family="Consolas, monospace" font-size="15">t_mbr_card</text>
+    <text x="706" y="140" fill="#283f55" font-family="Consolas, monospace" font-size="15">t_mbr_recharge_order</text>
+    <text x="706" y="161" fill="#283f55" font-family="Consolas, monospace" font-size="15">t_mbr_balance_log</text>
+    <text x="706" y="182" fill="#283f55" font-family="Consolas, monospace" font-size="15">t_mbr_point_log</text>
+    <text x="706" y="203" fill="#283f55" font-family="Consolas, monospace" font-size="15">t_mbr_consumption</text>
+  </g>
+  <g>
+    <rect x="16" y="243" width="330" height="209" fill="#f8fafc" stroke="#60758a" stroke-width="1.5"/>
+    <rect x="17" y="244" width="328" height="39" fill="#e9f0f7"/>
+    <text x="32" y="269" fill="#18334c" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="bold">运营和报表（6 张）</text>
+    <text x="32" y="304" fill="#283f55" font-family="Consolas, monospace" font-size="15">t_ops_closure</text>
+    <text x="32" y="325" fill="#283f55" font-family="Consolas, monospace" font-size="15">t_ops_notice</text>
+    <text x="32" y="346" fill="#283f55" font-family="Consolas, monospace" font-size="15">t_ops_cash_desk</text>
+    <text x="32" y="367" fill="#283f55" font-family="Consolas, monospace" font-size="15">t_ops_tender</text>
+    <text x="32" y="388" fill="#283f55" font-family="Consolas, monospace" font-size="15">t_ops_shift_close</text>
+    <text x="32" y="409" fill="#283f55" font-family="Consolas, monospace" font-size="15">t_rpt_daily</text>
+  </g>
+  <g>
+    <rect x="353" y="243" width="330" height="209" fill="#f8fafc" stroke="#60758a" stroke-width="1.5"/>
+    <rect x="354" y="244" width="328" height="39" fill="#e9f0f7"/>
+    <text x="369" y="269" fill="#18334c" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="bold">账号和权限（5 张）</text>
+    <text x="369" y="304" fill="#283f55" font-family="Consolas, monospace" font-size="15">t_sys_user</text>
+    <text x="369" y="325" fill="#283f55" font-family="Consolas, monospace" font-size="15">t_sys_role</text>
+    <text x="369" y="346" fill="#283f55" font-family="Consolas, monospace" font-size="15">t_sys_user_role</text>
+    <text x="369" y="367" fill="#283f55" font-family="Consolas, monospace" font-size="15">t_sys_role_perm</text>
+    <text x="369" y="388" fill="#283f55" font-family="Consolas, monospace" font-size="15">t_ops_phone_code</text>
+  </g>
+  <g>
+    <rect x="690" y="243" width="330" height="209" fill="#f8fafc" stroke="#60758a" stroke-width="1.5"/>
+    <rect x="691" y="244" width="328" height="39" fill="#e9f0f7"/>
+    <text x="706" y="269" fill="#18334c" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="bold">异步消息（1 张）</text>
+    <text x="706" y="304" fill="#283f55" font-family="Consolas, monospace" font-size="15">t_mq_message</text>
+  </g>
+</svg>
