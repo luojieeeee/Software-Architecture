@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ==========================================================
+  剪爱（Jian.Ai）· 会员模块 jianai-member
+
+  对应功能需求：FR-04 会员管理（会员档案、等级、储值余额）
+  复杂度场景：C1（会员只能看自己的数据 —— 数据级权限）
+
+  资金正确性要求：
+    - 金额一律 BigDecimal（R6），禁止 double/float
+    - 储值扣减走「乐观锁 + 版本号」，并发下防止余额扣成负数
+  ==========================================================
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.jianai</groupId>
+        <artifactId>jianai-backend</artifactId>
+        <version>0.1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>jianai-member</artifactId>
+    <name>Jian.Ai Member</name>
+    <description>会员模块：会员档案 / 等级 / 储值余额（MVP 阶段完成骨架）</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.jianai</groupId>
+            <artifactId>jianai-common</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+        </dependency>
+    </dependencies>
+
+</project>

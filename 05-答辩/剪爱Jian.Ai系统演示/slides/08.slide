@@ -1,0 +1,60 @@
+<Slide style={{ width: '1280px', height: '720px', padding: 0, background: '#FFFFFF' }}>
+  <Box style={{ height: 80, background: '#0E3F8C', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 40, paddingRight: 40 }}>
+    <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#FFFFFF' }}>逻辑架构：模块化单体与四层</Text>
+    <Text style={{ fontSize: 18, color: '#DCE6F5' }}>02 架构设计与技术栈</Text>
+  </Box>
+  <Box style={{ height: 580, flexDirection: 'row', gap: 24, paddingLeft: 40, paddingRight: 40, paddingTop: 22, paddingBottom: 22 }}>
+    <Box style={{ width: 770, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 12, padding: 16 }}>
+      <svg width={738} height={504} viewBox='0 0 738 504'>
+        <text x='16' y='26' fontSize='18' fill='#8B97A8'>依赖方向：自上而下调用，实现自下而上注入（依赖倒置）</text>
+        <rect x='16' y='40' width='706' height='92' rx='10' fill='#3D7BD9' />
+        <text x='36' y='72' fontSize='22' fill='#FFFFFF' fontWeight='bold'>接口层 interface</text>
+        <text x='36' y='104' fontSize='18' fill='#E8EFF8'>Controller · DTO · 统一返回体 · 参数校验（对外协议）</text>
+        <path d='M369 132 L369 156' stroke='#8B97A8' strokeWidth='3' />
+        <rect x='16' y='160' width='706' height='92' rx='10' fill='#1E4FA8' />
+        <text x='36' y='192' fontSize='22' fill='#FFFFFF' fontWeight='bold'>应用层 application</text>
+        <text x='36' y='224' fontSize='18' fill='#E8EFF8'>应用服务 · 事务边界 · 跨聚合编排（不含业务规则本身）</text>
+        <path d='M369 252 L369 276' stroke='#8B97A8' strokeWidth='3' />
+        <rect x='16' y='280' width='706' height='92' rx='10' fill='#0E3F8C' />
+        <text x='36' y='312' fontSize='22' fill='#FFFFFF' fontWeight='bold'>领域层 domain</text>
+        <text x='36' y='344' fontSize='18' fill='#E8EFF8'>聚合根 · 状态机 · 领域服务 · 仓储接口（纯业务，无框架依赖）</text>
+        <path d='M369 372 L369 396' stroke='#8B97A8' strokeWidth='3' />
+        <rect x='16' y='400' width='706' height='88' rx='10' fill='#E8EFF8' stroke='#1E4FA8' strokeWidth='2' />
+        <text x='36' y='432' fontSize='22' fill='#0E3F8C' fontWeight='bold'>基础设施层 infrastructure</text>
+        <text x='36' y='464' fontSize='18' fill='#4A5568'>PO · Mapper · 仓储实现 · Redis / MQ / 支付网关适配</text>
+      </svg>
+    </Box>
+    <Box style={{ flex: 1, flexDirection: 'column', gap: 16 }}>
+      <Box style={{ background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 12, padding: 16, height: 160, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#0E3F8C' }}>10 个 Maven 模块</Text>
+        <Box style={{ height: 8 }} />
+        <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.6 }}>
+          common / store / service / barber /
+          appointment / member / queue / report
+          与 app 启动模块。
+        </Text>
+      </Box>
+      <Box style={{ background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 12, padding: 16, height: 156, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#0E3F8C' }}>依赖倒置怎么落地</Text>
+        <Box style={{ height: 8 }} />
+        <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.6 }}>
+          领域层只定义仓储接口，实现放在
+          基础设施层；queue 与 appointment
+          之间零编译期依赖，仅通过事件解耦。
+        </Text>
+      </Box>
+      <Box style={{ background: '#0E3F8C', borderRadius: 12, padding: 16, height: 156, flexDirection: 'column', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 18, color: '#FFFFFF', lineHeight: 1.65 }}>
+          为什么是模块化单体而不是微服务：
+          模块边界按限界上下文划分，保留了
+          未来拆分的可能；同时避免了过早
+          引入分布式事务与链路追踪的复杂度。
+        </Text>
+      </Box>
+    </Box>
+  </Box>
+  <Box style={{ height: 60, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 40, paddingRight: 40 }}>
+    <Text style={{ fontSize: 15, color: '#8B97A8' }}>S26051198 骆杰 · 软件架构课程大作业</Text>
+    <Text style={{ fontSize: 16, color: '#0E3F8C', fontWeight: 'bold' }}>08 / 22</Text>
+  </Box>
+</Slide>

@@ -1,0 +1,40 @@
+<Slide style={{ width: '1280px', height: '720px', padding: 0, background: '#FFFFFF' }}>
+  <Box style={{ height: 80, background: '#0E3F8C', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 40, paddingRight: 40 }}>
+    <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#FFFFFF' }}>顾客端功能演示</Text>
+    <Text style={{ fontSize: 18, color: '#DCE6F5' }}>04 系统实现与演示</Text>
+  </Box>
+  <Box style={{ height: 580, flexDirection: 'row', gap: 24, paddingLeft: 40, paddingRight: 40, paddingTop: 22, paddingBottom: 22 }}>
+    <Image src="assets/_customer_home.png" style={{ width: 700, height: 536, objectFit: 'cover', borderRadius: 12, border: '1px solid #D6DCE5' }} />
+    <Box style={{ flex: 1, flexDirection: 'column', gap: 14 }}>
+      <Box style={{ background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 12, padding: 16, height: 168, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#0E3F8C' }}>门店与技师浏览</Text>
+        <Box style={{ height: 8 }} />
+        <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.6 }}>
+          按门店查看地址、营业时间与电话，
+          进入后可看该店可预约技师的
+          职级、评分与服务次数。
+        </Text>
+      </Box>
+      <Box style={{ background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 12, padding: 16, height: 168, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#0E3F8C' }}>在线预约与我的预约</Text>
+        <Box style={{ height: 8 }} />
+        <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.6 }}>
+          选择服务与日期后，时段列表由服务端
+          剔除已占用；下单后可查看状态、
+          支付并对已完成订单评价。
+        </Text>
+      </Box>
+      <Box style={{ background: '#0E3F8C', borderRadius: 12, padding: 16, height: 168, flexDirection: 'column', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 18, color: '#FFFFFF', lineHeight: 1.65 }}>
+          会员页可查看储值余额、积分与流水；
+          排队页可到店取号并实时查看叫号进度。
+          截图取自真实联调环境，非原型设计稿。
+        </Text>
+      </Box>
+    </Box>
+  </Box>
+  <Box style={{ height: 60, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 40, paddingRight: 40 }}>
+    <Text style={{ fontSize: 15, color: '#8B97A8' }}>S26051198 骆杰 · 软件架构课程大作业</Text>
+    <Text style={{ fontSize: 16, color: '#0E3F8C', fontWeight: 'bold' }}>17 / 22</Text>
+  </Box>
+</Slide>

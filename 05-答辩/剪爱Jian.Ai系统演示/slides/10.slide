@@ -1,0 +1,54 @@
+<Slide style={{ width: '1280px', height: '720px', padding: 0, background: '#FFFFFF' }}>
+  <Box style={{ height: 80, background: '#0E3F8C', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 40, paddingRight: 40 }}>
+    <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#FFFFFF' }}>架构决策记录 ADR</Text>
+    <Text style={{ fontSize: 18, color: '#DCE6F5' }}>02 架构设计与技术栈</Text>
+  </Box>
+  <Box style={{ height: 580, flexDirection: 'row', gap: 26, paddingLeft: 40, paddingRight: 40, paddingTop: 22, paddingBottom: 22 }}>
+    <Box style={{ width: 360, background: '#0E3F8C', borderRadius: 14, alignItems: 'center', justifyContent: 'center', flexDirection: 'column', padding: 20 }}>
+      <Text style={{ fontSize: 190, fontWeight: 'bold', color: '#FFFFFF' }}>11</Text>
+      <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#FFC107' }}>条架构决策记录</Text>
+      <Box style={{ height: 18 }} />
+      <Text style={{ fontSize: 20, color: '#DCE6F5', lineHeight: 1.7, textAlign: 'center' }}>
+        ADR-001 ~ ADR-011
+        <br />
+        每条记录一次被写下来的取舍
+      </Text>
+    </Box>
+    <Box style={{ flex: 1, flexDirection: 'column', gap: 14 }}>
+      <Box style={{ background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 12, padding: 16, height: 132, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C' }}>ADR-005　本地消息表（Outbox）</Text>
+        <Box style={{ height: 8 }} />
+        <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.6 }}>
+          业务与事件在同一事务落库，再由 Relay 补偿投递。
+          解决「写库成功但发消息失败」导致的丢单。
+        </Text>
+      </Box>
+      <Box style={{ background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 12, padding: 16, height: 132, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C' }}>ADR-010　支付端口-适配器</Text>
+        <Box style={{ height: 8 }} />
+        <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.6 }}>
+          MockPaymentGateway 实现支付端口，业务只依赖抽象。
+          接入真实渠道时替换适配器，领域代码零改动。
+        </Text>
+      </Box>
+      <Box style={{ background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 12, padding: 16, height: 132, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C' }}>ADR-011　事件解耦而非编译依赖</Text>
+        <Box style={{ height: 8 }} />
+        <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.6 }}>
+          queue 不引入 appointment 的 jar，两侧各自定义事件 DTO。
+          代价是重复定义，收益是模块可独立演进。
+        </Text>
+      </Box>
+      <Box style={{ background: '#0E3F8C', borderRadius: 10, padding: 14, height: 96, justifyContent: 'center' }}>
+        <Text style={{ fontSize: 18, color: '#FFFFFF', lineHeight: 1.6 }}>
+          记录「为什么」比记录「是什么」更有价值：评审时可追溯，
+          半年后重构时不会误删关键约束。
+        </Text>
+      </Box>
+    </Box>
+  </Box>
+  <Box style={{ height: 60, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 40, paddingRight: 40 }}>
+    <Text style={{ fontSize: 15, color: '#8B97A8' }}>S26051198 骆杰 · 软件架构课程大作业</Text>
+    <Text style={{ fontSize: 16, color: '#0E3F8C', fontWeight: 'bold' }}>10 / 22</Text>
+  </Box>
+</Slide>

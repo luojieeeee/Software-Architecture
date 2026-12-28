@@ -1,0 +1,27 @@
+<Slide style={{ width: '1280px', height: '720px', padding: 0, background: '#0E3F8C' }}>
+  <Box style={{ position: 'relative', width: '100%', height: '100%' }}>
+    <Image src="assets/_customer_home.png" style={{ position: 'absolute', top: 0, left: 0, width: '1280px', height: '720px', objectFit: 'cover', opacity: 0.32 }} />
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', background: '#0E3F8C', opacity: 0.74 }} />
+    <Box style={{ position: 'relative', zIndex: 3, width: '100%', height: '100%', paddingLeft: 90, paddingRight: 90, paddingTop: 165, flexDirection: 'column' }}>
+      <Text style={{ fontSize: 30, color: '#DCE6F5', letterSpacing: 4 }}>
+        连锁理发门店预约平台 · 系统演示与答辩
+      </Text>
+      <Box style={{ height: 22 }} />
+      <Text style={{ fontSize: 86, fontWeight: 'bold', color: '#FFFFFF' }}>
+        剪爱 Jian.Ai
+      </Text>
+      <Box style={{ height: 14 }} />
+      <Text style={{ fontSize: 34, color: '#FFC107', fontWeight: '600' }}>
+        架构设计 · 系统实现 · 端到端验证
+      </Text>
+      <Box style={{ height: 54 }} />
+      <Box style={{ width: 140, height: 6, background: '#FFC107' }} />
+      <Box style={{ height: 40 }} />
+      <Text style={{ fontSize: 24, color: '#E8EFF8', lineHeight: 1.75 }}>
+        课程：软件架构　|　学号：S26051198　|　姓名：骆杰
+        <br />
+        2026 年 10 月
+      </Text>
+    </Box>
+  </Box>
+</Slide>

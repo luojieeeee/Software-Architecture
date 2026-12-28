@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Node
+node_modules/
+dist/
+dist-apk/
+.npmrc
+*.log
+
+# Java / Maven
+target/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+.idea/
+*.iml
+*.iws
+
+# 环境与密钥
+.env
+.env.*
+!.env.example
+!.env.customer-apk
+application-secret.yml
+*.pem
+*.key
+
+# 本地工具状态和历史快照
+.agents/
+.history/
+.workbuddy/
+**/.cache/
+**/.slidep/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 一键启动运行时产物（日志、pid、生成的 cmd 启动器）
+03-源码/deploy/logs/
+*.pid
+run-backend.cmd
+run-frontend.cmd
+03-源码/frontend/smoke-*.png
+
+# 本地数据库文件
+*.sqlite
+*.db

@@ -1,0 +1,96 @@
+<Slide style={{ width: '1280px', height: '720px', padding: 0, background: '#FFFFFF' }}>
+  <Box style={{ height: 80, background: '#0E3F8C', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 40, paddingRight: 40 }}>
+    <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#FFFFFF' }}>双状态机：预约 6 态与队列 5 态</Text>
+    <Text style={{ fontSize: 18, color: '#DCE6F5' }}>03 关键技术决策</Text>
+  </Box>
+  <Box style={{ height: 580, flexDirection: 'row', gap: 22, paddingLeft: 40, paddingRight: 40, paddingTop: 22, paddingBottom: 22 }}>
+    <Box style={{ width: 720, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 12, padding: 14 }}>
+      <svg width={692} height={504} viewBox='0 0 692 504'>
+        <text x='8' y='26' fontSize='20' fill='#0E3F8C' fontWeight='bold'>预约状态机（6 态）</text>
+        <rect x='8' y='42' width='152' height='62' rx='8' fill='#3D7BD9' />
+        <text x='84' y='68' fontSize='19' fill='#FFFFFF' textAnchor='middle' fontWeight='bold'>PENDING 0</text>
+        <text x='84' y='90' fontSize='15' fill='#E8EFF8' textAnchor='middle'>待确认</text>
+        <path d='M164 73 L196 73' stroke='#8B97A8' strokeWidth='3' />
+        <path d='M192 67 L200 73 L192 79' fill='#8B97A8' />
+        <rect x='204' y='42' width='152' height='62' rx='8' fill='#1E4FA8' />
+        <text x='280' y='68' fontSize='19' fill='#FFFFFF' textAnchor='middle' fontWeight='bold'>CONFIRMED 1</text>
+        <text x='280' y='90' fontSize='15' fill='#E8EFF8' textAnchor='middle'>已确认</text>
+        <path d='M360 73 L392 73' stroke='#8B97A8' strokeWidth='3' />
+        <path d='M388 67 L396 73 L388 79' fill='#8B97A8' />
+        <rect x='400' y='42' width='152' height='62' rx='8' fill='#1E4FA8' />
+        <text x='476' y='68' fontSize='19' fill='#FFFFFF' textAnchor='middle' fontWeight='bold'>IN_SERVICE 2</text>
+        <text x='476' y='90' fontSize='15' fill='#E8EFF8' textAnchor='middle'>服务中</text>
+        <path d='M556 73 L588 73' stroke='#8B97A8' strokeWidth='3' />
+        <path d='M584 67 L592 73 L584 79' fill='#8B97A8' />
+        <rect x='596' y='42' width='88' height='62' rx='8' fill='#0E3F8C' />
+        <text x='640' y='68' fontSize='19' fill='#FFFFFF' textAnchor='middle' fontWeight='bold'>COMPLETED 3</text>
+        <text x='640' y='90' fontSize='15' fill='#E8EFF8' textAnchor='middle'>已完成</text>
+        <path d='M84 108 L84 140' stroke='#D9534F' strokeWidth='3' strokeDasharray='6 4' />
+        <path d='M280 108 L280 140' stroke='#D9534F' strokeWidth='3' strokeDasharray='6 4' />
+        <rect x='8' y='144' width='152' height='54' rx='8' fill='#E8EFF8' stroke='#D9534F' strokeWidth='2' />
+        <text x='84' y='170' fontSize='18' fill='#D9534F' textAnchor='middle' fontWeight='bold'>CANCELED 4</text>
+        <rect x='204' y='144' width='152' height='54' rx='8' fill='#E8EFF8' stroke='#D9534F' strokeWidth='2' />
+        <text x='280' y='170' fontSize='18' fill='#D9534F' textAnchor='middle' fontWeight='bold'>NO_SHOW 5</text>
+        <text x='380' y='176' fontSize='16' fill='#8B97A8'>终态：取消与爽约（PENDING / CONFIRMED 均可转爽约）</text>
+
+        <line x1='8' y1='220' x2='684' y2='220' stroke='#D6DCE5' strokeWidth='2' />
+        <text x='8' y='256' fontSize='20' fill='#0E3F8C' fontWeight='bold'>队列状态机（5 态）</text>
+        <rect x='8' y='272' width='152' height='62' rx='8' fill='#3D7BD9' />
+        <text x='84' y='298' fontSize='19' fill='#FFFFFF' textAnchor='middle' fontWeight='bold'>WAITING 1</text>
+        <text x='84' y='320' fontSize='15' fill='#E8EFF8' textAnchor='middle'>排队中</text>
+        <path d='M164 303 L196 303' stroke='#8B97A8' strokeWidth='3' />
+        <path d='M192 297 L200 303 L192 309' fill='#8B97A8' />
+        <rect x='204' y='272' width='152' height='62' rx='8' fill='#1E4FA8' />
+        <text x='280' y='298' fontSize='19' fill='#FFFFFF' textAnchor='middle' fontWeight='bold'>CALLING 2</text>
+        <text x='280' y='320' fontSize='15' fill='#E8EFF8' textAnchor='middle'>叫号中</text>
+        <path d='M360 303 L392 303' stroke='#8B97A8' strokeWidth='3' />
+        <path d='M388 297 L396 303 L388 309' fill='#8B97A8' />
+        <rect x='400' y='272' width='152' height='62' rx='8' fill='#1E4FA8' />
+        <text x='476' y='298' fontSize='19' fill='#FFFFFF' textAnchor='middle' fontWeight='bold'>SERVING 3</text>
+        <text x='476' y='320' fontSize='15' fill='#E8EFF8' textAnchor='middle'>服务中</text>
+        <path d='M556 303 L588 303' stroke='#8B97A8' strokeWidth='3' />
+        <path d='M584 297 L592 303 L584 309' fill='#8B97A8' />
+        <rect x='596' y='272' width='88' height='62' rx='8' fill='#0E3F8C' />
+        <text x='640' y='298' fontSize='19' fill='#FFFFFF' textAnchor='middle' fontWeight='bold'>DONE 4</text>
+        <text x='640' y='320' fontSize='15' fill='#E8EFF8' textAnchor='middle'>已完成</text>
+        <path d='M280 338 L280 372' stroke='#8B97A8' strokeWidth='3' strokeDasharray='6 4' />
+        <rect x='204' y='376' width='152' height='54' rx='8' fill='#E8EFF8' stroke='#8B97A8' strokeWidth='2' />
+        <text x='280' y='402' fontSize='18' fill='#4A5568' textAnchor='middle' fontWeight='bold'>SKIPPED 5</text>
+        <text x='380' y='408' fontSize='16' fill='#8B97A8'>连续叫号未响应 2 次自动跳过（J5 超时清理）</text>
+        <text x='8' y='468' fontSize='16' fill='#8B97A8'>两套状态机正交演进：支付/退款在支付单状态机内流转，不污染预约状态</text>
+      </svg>
+    </Box>
+    <Box style={{ flex: 1, flexDirection: 'column', gap: 14 }}>
+      <Box style={{ background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 12, padding: 16, height: 170, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#0E3F8C' }}>预约：6 态 + 2 个终态</Text>
+        <Box style={{ height: 8 }} />
+        <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.6 }}>
+          状态迁移统一用 POST 语义动作接口
+          （confirm / start-service / complete），
+          而不是 PUT 整个资源——避免客户端
+          直接改写状态字段。
+        </Text>
+      </Box>
+      <Box style={{ background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 12, padding: 16, height: 170, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#0E3F8C' }}>队列：5 态 + 按日序号</Text>
+        <Box style={{ height: 8 }} />
+        <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.6 }}>
+          序号按「门店 + 技师 + 业务日」唯一，
+          每天重置；叫号未响应 2 次自动跳过，
+          超时号由 J5 定时任务清理。
+        </Text>
+      </Box>
+      <Box style={{ background: '#0E3F8C', borderRadius: 12, padding: 16, height: 150, flexDirection: 'column', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 18, color: '#FFFFFF', lineHeight: 1.65 }}>
+          正交是关键：支付单有自己的 5 态
+          （CREATED/PAID/REFUNDING/REFUNDED/
+          FAILED），退款不回滚预约状态。
+        </Text>
+      </Box>
+    </Box>
+  </Box>
+  <Box style={{ height: 60, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 40, paddingRight: 40 }}>
+    <Text style={{ fontSize: 15, color: '#8B97A8' }}>S26051198 骆杰 · 软件架构课程大作业</Text>
+    <Text style={{ fontSize: 16, color: '#0E3F8C', fontWeight: 'bold' }}>12 / 22</Text>
+  </Box>
+</Slide>

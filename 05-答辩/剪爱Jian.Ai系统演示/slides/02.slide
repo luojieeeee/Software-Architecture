@@ -1,0 +1,62 @@
+<Slide style={{ width: '1280px', height: '720px', padding: 0, background: '#FFFFFF' }}>
+  <Box style={{ height: 80, background: '#0E3F8C', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 40, paddingRight: 40 }}>
+    <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#FFFFFF' }}>目录</Text>
+    <Text style={{ fontSize: 18, color: '#DCE6F5' }}>剪爱 Jian.Ai · 系统演示</Text>
+  </Box>
+  <Box style={{ height: 580, paddingLeft: 40, paddingRight: 40, paddingTop: 24, paddingBottom: 24, flexDirection: 'column', gap: 14 }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 28, height: 92, background: '#F0F5FC', borderRadius: 10, paddingLeft: 24, paddingRight: 24, border: '1px solid #D6DCE5' }}>
+      <Box style={{ width: 68, height: 68, background: '#1E4FA8', borderRadius: 8, alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#FFFFFF' }}>01</Text>
+      </Box>
+      <Box style={{ flex: 1 }}>
+        <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#0E3F8C' }}>项目概览与需求</Text>
+        <Text style={{ fontSize: 20, color: '#4A5568' }}>业务痛点、功能范围、复杂度场景 C1–C4</Text>
+      </Box>
+      <Text style={{ fontSize: 20, color: '#8B97A8' }}>P3 – P5</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 28, height: 92, background: '#F0F5FC', borderRadius: 10, paddingLeft: 24, paddingRight: 24, border: '1px solid #D6DCE5' }}>
+      <Box style={{ width: 68, height: 68, background: '#1E4FA8', borderRadius: 8, alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#FFFFFF' }}>02</Text>
+      </Box>
+      <Box style={{ flex: 1 }}>
+        <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#0E3F8C' }}>架构设计与技术栈</Text>
+        <Text style={{ fontSize: 20, color: '#4A5568' }}>技术选型、逻辑架构、数据架构与约束</Text>
+      </Box>
+      <Text style={{ fontSize: 20, color: '#8B97A8' }}>P6 – P10</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 28, height: 92, background: '#F0F5FC', borderRadius: 10, paddingLeft: 24, paddingRight: 24, border: '1px solid #D6DCE5' }}>
+      <Box style={{ width: 68, height: 68, background: '#1E4FA8', borderRadius: 8, alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#FFFFFF' }}>03</Text>
+      </Box>
+      <Box style={{ flex: 1 }}>
+        <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#0E3F8C' }}>关键技术决策</Text>
+        <Text style={{ fontSize: 20, color: '#4A5568' }}>双状态机、三层防超卖、RBAC、异步解耦</Text>
+      </Box>
+      <Text style={{ fontSize: 20, color: '#8B97A8' }}>P11 – P15</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 28, height: 92, background: '#F0F5FC', borderRadius: 10, paddingLeft: 24, paddingRight: 24, border: '1px solid #D6DCE5' }}>
+      <Box style={{ width: 68, height: 68, background: '#1E4FA8', borderRadius: 8, alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#FFFFFF' }}>04</Text>
+      </Box>
+      <Box style={{ flex: 1 }}>
+        <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#0E3F8C' }}>系统实现与演示</Text>
+        <Text style={{ fontSize: 20, color: '#4A5568' }}>顾客端与管理端真实运行截图</Text>
+      </Box>
+      <Text style={{ fontSize: 20, color: '#8B97A8' }}>P16 – P18</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 28, height: 92, background: '#F0F5FC', borderRadius: 10, paddingLeft: 24, paddingRight: 24, border: '1px solid #D6DCE5' }}>
+      <Box style={{ width: 68, height: 68, background: '#1E4FA8', borderRadius: 8, alignItems: 'center', justifyContent: 'center' }}>
+        <Text style={{ fontSize: 34, fontWeight: 'bold', color: '#FFFFFF' }}>05</Text>
+      </Box>
+      <Box style={{ flex: 1 }}>
+        <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#0E3F8C' }}>质量验证与总结</Text>
+        <Text style={{ fontSize: 20, color: '#4A5568' }}>端到端验证、缺陷复盘、创新点</Text>
+      </Box>
+      <Text style={{ fontSize: 20, color: '#8B97A8' }}>P19 – P22</Text>
+    </Box>
+  </Box>
+  <Box style={{ height: 60, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 40, paddingRight: 40 }}>
+    <Text style={{ fontSize: 15, color: '#8B97A8' }}>S26051198 骆杰 · 软件架构课程大作业</Text>
+    <Text style={{ fontSize: 16, color: '#0E3F8C', fontWeight: 'bold' }}>02 / 22</Text>
+  </Box>
+</Slide>

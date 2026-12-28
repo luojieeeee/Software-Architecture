@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ==========================================================
+  剪爱（Jian.Ai）· 启动装配模块 jianai-app
+
+  职责：**只做装配，不放业务代码**
+    - 启动类 JianAiApplication
+    - application.yml 配置
+    - Flyway 数据库迁移脚本（db/migration）
+    - Spring Security / MyBatis / Redis / RabbitMQ 的配置类
+
+  为什么单独拆一个 app 模块：
+    让 7 个业务模块保持「可独立测试、不依赖容器」的纯净性。
+    模块间依赖通过 app 统一装配，业务模块彼此不直接耦合
+    （唯一例外：appointment -> barber 的领域能力依赖）。
+
+  安全（ADR-006）：JWT + Spring Security，RBAC 四类角色。
+  ==========================================================
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.jianai</groupId>
+        <artifactId>jianai-backend</artifactId>
+        <version>0.1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>jianai-app</artifactId>
+    <name>Jian.Ai App</name>
+    <description>启动装配模块：Spring Boot 启动类 / 配置 / Flyway 迁移</description>
+
+    <dependencies>
+        <!-- ============ 本项目业务模块 ============ -->
+        <dependency>
+            <groupId>com.jianai</groupId>
+            <artifactId>jianai-store</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.jianai</groupId>
+            <artifactId>jianai-barber</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.jianai</groupId>
+            <artifactId>jianai-appointment</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.jianai</groupId>
+            <artifactId>jianai-member</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.jianai</groupId>
+            <artifactId>jianai-service</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.jianai</groupId>
+            <artifactId>jianai-queue</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.jianai</groupId>
+            <artifactId>jianai-report</artifactId>
+        </dependency>
+
+        <!-- ============ 认证与安全（ADR-006） ============ -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-impl</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt-jackson</artifactId>
+        </dependency>
+
+        <!-- ============ 缓存与消息（ADR-004 / ADR-005） ============ -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-redis</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-amqp</artifactId>
+        </dependency>
+
+        <!-- ============ 数据库与迁移 ============ -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-mysql</artifactId>
+        </dependency>
+
+        <!-- ============ 接口文档（§5.4 接口契约） ============ -->
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+        </dependency>
+
+        <!-- ============ 可观测性（§6.9） ============ -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <!-- 分层打包，见 07-物理架构视图.md §7.4 Dockerfile -->
+                    <layers>
+                        <enabled>true</enabled>
+                    </layers>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ==========================================================
+  剪爱（Jian.Ai）· 门店模块 jianai-store
+
+  对应功能需求：FR-01 门店管理（门店 CRUD、营业时间、技师编制）
+  复杂度场景：C4（门店维度经营统计的数据来源）
+
+  四层结构（ADR-003）：
+    controller      对外 REST 接口
+    application     用例编排 + 事务边界（唯一允许 @Transactional 的层）
+    domain          实体 / 值对象 / 仓储接口 / 业务不变式
+    infrastructure  仓储实现（MyBatis-Plus）、缓存、外部适配器
+  ==========================================================
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.jianai</groupId>
+        <artifactId>jianai-backend</artifactId>
+        <version>0.1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>jianai-store</artifactId>
+    <name>Jian.Ai Store</name>
+    <description>门店模块：门店信息 / 营业时间 / 技师编制（MVP 纵切链路第一环）</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.jianai</groupId>
+            <artifactId>jianai-common</artifactId>
+        </dependency>
+
+        <!-- ORM（ADR-008 MyBatis-Plus） -->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+        </dependency>
+    </dependencies>
+
+</project>

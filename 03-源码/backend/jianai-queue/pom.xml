@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ==========================================================
+  剪爱（Jian.Ai）· 排队叫号模块 jianai-queue
+
+  对应功能需求：FR-16 / FR-17 / FR-18 排队叫号
+  复杂度场景：**C1 数据级 RBAC + C2 队列状态机**（与预约 6 态互补）
+  异步链路（C3）：监听预约模块发布的 queue.checkin 事件自动入队
+
+  状态机（5 态）：
+    等待中(WAITING) → 叫号中(CALLING) → 服务中(SERVING) → 已完成(DONE)
+                        │
+                        └→ 跳过 2 次 → 已跳过(SKIPPED，终态)
+
+  依赖方向（避免循环）：
+    queue -> {common}      （不反向依赖 appointment，事件经 MQ 解耦）
+    queue <- (无)
+  ==========================================================
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.jianai</groupId>
+        <artifactId>jianai-backend</artifactId>
+        <version>0.1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>jianai-queue</artifactId>
+    <name>Jian.Ai Queue</name>
+    <description>排队叫号模块：签到入队 / 叫号 / 跳过 / 实时队列（C1+C2 复杂度场景，已实现）</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.jianai</groupId>
+            <artifactId>jianai-service</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.jianai</groupId>
+            <artifactId>jianai-barber</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.jianai</groupId>
+            <artifactId>jianai-common</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+        </dependency>
+
+        <!-- C3 异步：消费预约模块发布的 queue.checkin 事件（@RabbitListener） -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-amqp</artifactId>
+        </dependency>
+
+        <!-- 消费端反序列化 queue.checkin 的 JSON 载荷（版本由 spring-boot BOM 管理） -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+        </dependency>
+    </dependencies>
+
+</project>

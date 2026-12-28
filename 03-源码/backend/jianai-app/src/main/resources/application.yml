@@ -1,0 +1,147 @@
+# ==========================================================
+# 剪爱（Jian.Ai）· 应用配置
+#
+# 敏感信息一律从环境变量读取（.env / Docker environment），
+# 不在此文件写死密码 —— check-structure.py 会扫描明文密钥。
+# 本地开发可在 deploy/.env 中设置后由 docker compose 注入。
+# ==========================================================
+spring:
+  application:
+    name: jianai-backend
+
+  # ---------- 数据源 ----------
+  datasource:
+    # mysql 是 docker-compose 中的服务名（容器内网地址）。
+    # 端口 3306 是**容器内**端口，与主机映射的 3307 无关。
+    # 不显式指定 characterEncoding：Connector/J 8.x 会自动与服务器协商 utf8mb4，
+    # 客户端侧默认 UTF-8。写 utf8mb4 会报 Unsupported character encoding（非 JDK 字符集名）。
+    url: ${JDBC_URL:jdbc:mysql://mysql:3306/jianai?useUnicode=true&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${DB_USER:jianai}
+    password: ${DB_PASSWORD:jianai123}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      # 连接池大小与 Tomcat 线程数配比见 06-运行架构视图.md §6.2
+      # 推导：200 请求线程中仅约 10% 真正持连接操作 DB
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+
+  # ---------- Flyway 数据库迁移 ----------
+  flyway:
+    enabled: true
+    # 迁移脚本位置：classpath:db/migration，命名 V<版本>__<描述>.sql
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    # 生产环境设为 true，防止误删已执行的迁移记录
+    validate-on-migrate: true
+
+  # ---------- Redis ----------
+  data:
+    redis:
+      host: ${REDIS_HOST:redis}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: 0
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 16
+          max-idle: 8
+          min-idle: 2
+
+  # ---------- RabbitMQ ----------
+  rabbitmq:
+    host: ${MQ_HOST:rabbitmq}
+    port: ${MQ_PORT:5672}
+    username: ${MQ_USER:jianai}
+    password: ${MQ_PASSWORD:jianai123}
+    # 使用 Broker 默认 vhost "/"：本部署为单应用独占 Broker，专用 vhost 的隔离收益
+    # 不足以抵消额外的初始化步骤（需在容器内执行 rabbitmqctl add_vhost）。
+    # 若未来多应用共享 Broker，再改为专用 vhost 并在 compose 中增加初始化服务。
+    virtual-host: ${MQ_VHOST:/}
+    publisher-confirm-type: correlated   # 发送方确认，确保消息真的到了 Broker
+    publisher-returns: true              # 消息未能路由到队列时通知发送方
+    listener:
+      simple:
+        concurrency: 3
+        max-concurrency: 10
+        # 手动 ACK：业务处理成功才确认，避免消息丢失
+        acknowledge-mode: manual
+        prefetch: 1                      # 每次只取 1 条，避免慢消费者堆积
+
+  # ---------- Jackson ----------
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    # 前端传 "10:00" 能直接绑定 LocalTime
+    default-property-inclusion: non_null
+
+# ---------- MyBatis-Plus ----------
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  configuration:
+    # 驼峰 ↔ 下划线自动转换，与 DDL 的 open_time 对应 Java 的 openTime
+    map-underscore-to-camel-case: true
+    # 生产环境关闭 SQL 日志；排查问题时临时打开
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+  global-config:
+    banner: false
+    db-config:
+      logic-delete-field: deleted        # 全局逻辑删除字段
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+      id-type: auto                      # 自增主键
+
+# ---------- 服务器 ----------
+server:
+  port: 8080
+  compression:
+    enabled: true
+  error:
+    # 不向前端暴露 Spring 默认的错误页/堆栈（NFR-08）
+    include-message: never
+    include-stacktrace: never
+
+# ---------- 可观测性（§6.9） ----------
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when-authorized
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+# ---------- OpenAPI 文档 ----------
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    # 接口按模块分组展示
+    tags-sorter: alpha
+
+# ---------- JWT（ADR-006） ----------
+# 密钥从环境变量注入，禁止入库（05-开发架构视图.md §5.5 敏感配置清单）。
+# HS256 要求密钥至少 256 bit（32 字节），不足时启动即失败并给出提示，
+# 而不是等到第一次登录才报一个难以理解的签名异常。
+jianai:
+  jwt:
+    secret: ${JIANAI_JWT_SECRET:jianai-jwt-dev-secret-key-please-override-in-prod}
+    # access token 有效期。JWT 无法即时失效，故取较短值（ADR-006 后果）
+    expiration: ${JIANAI_JWT_EXPIRATION:30m}
+
+# ---------- 日志 ----------
+logging:
+  level:
+    root: INFO
+    com.jianai: DEBUG
+    # SQL 日志过于嘈杂，仅在排查时打开
+    com.jianai.appointment.infrastructure.persistence: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"

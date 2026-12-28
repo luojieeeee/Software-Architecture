@@ -1,0 +1,71 @@
+<Slide style={{ width: '1280px', height: '720px', padding: 0, background: '#FFFFFF' }}>
+  <Box style={{ height: 80, background: '#0E3F8C', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 40, paddingRight: 40 }}>
+    <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#FFFFFF' }}>数据架构与关键表设计</Text>
+    <Text style={{ fontSize: 18, color: '#DCE6F5' }}>02 架构设计与技术栈</Text>
+  </Box>
+  <Box style={{ height: 580, flexDirection: 'row', gap: 24, paddingLeft: 40, paddingRight: 40, paddingTop: 22, paddingBottom: 22 }}>
+    <Box style={{ width: 320, background: '#0E3F8C', borderRadius: 12, padding: 26, flexDirection: 'column' }}>
+      <Text style={{ fontSize: 20, color: '#FFC107', letterSpacing: 3 }}>DATA ARCH</Text>
+      <Box style={{ height: 18 }} />
+      <Text style={{ fontSize: 38, fontWeight: 'bold', color: '#FFFFFF', lineHeight: 1.3 }}>数据约束</Text>
+      <Box style={{ height: 24 }} />
+      <Text style={{ fontSize: 46, fontWeight: 'bold', color: '#FFFFFF' }}>V1–V15</Text>
+      <Text style={{ fontSize: 21, color: '#DCE6F5' }}>Flyway 版本化迁移</Text>
+      <Box style={{ height: 18 }} />
+      <Text style={{ fontSize: 46, fontWeight: 'bold', color: '#FFC107' }}>18</Text>
+      <Text style={{ fontSize: 21, color: '#DCE6F5' }}>张物理表</Text>
+      <Box style={{ flex: 1 }} />
+      <Text style={{ fontSize: 19, color: '#DCE6F5', lineHeight: 1.7 }}>
+        约束写在数据库，
+        是并发正确性的最后一道防线。
+      </Text>
+    </Box>
+    <Box style={{ flex: 1, flexDirection: 'column', gap: 16 }}>
+      <Table
+        style={{ width: '100%', height: 420 }}
+        defaultTextStyle={{ fontSize: 17, textAlign: 'left', color: '#1A2230' }}
+        defaultCellStyle={{
+          padding: 9,
+          border: {
+            left: { width: 1, color: '#E5E7EB' },
+            right: { width: 1, color: '#E5E7EB' },
+            top: { width: 1, color: '#E5E7EB' },
+            bottom: { width: 1, color: '#E5E7EB' },
+          },
+        }}
+        cells={[
+          [
+            { text: '关键表 / 约束', textStyle: { bold: true, color: '#FFFFFF', fontSize: 18 }, cellStyle: { background: { color: '#0E3F8C' } } },
+            { text: '作用与落点', textStyle: { bold: true, color: '#FFFFFF', fontSize: 18 }, cellStyle: { background: { color: '#0E3F8C' } } },
+          ],
+          [
+            { text: 't_ap_appointment · uk_active_slot', cellStyle: { background: { color: '#F0F5FC' } } },
+            { text: '生成列唯一索引，仅活跃态(0/1/2)占用时段，终态自动释放', cellStyle: { background: { color: '#F0F5FC' } } },
+          ],
+          ['t_que_ticket · uk_store_barber_date_seq', '排队号按门店+技师+业务日唯一，序号按日重置'],
+          [
+            { text: 't_mq_message（本地消息表）', cellStyle: { background: { color: '#F0F5FC' } } },
+            { text: '事件与业务同事务落库，Relay 补偿投递，保证不丢单', cellStyle: { background: { color: '#F0F5FC' } } },
+          ],
+          ['t_apt_payment_order', '支付单与预约同事务创建（NFR-09：不一致订单数 0）'],
+          [
+            { text: 't_br_barber_review · uk_appointment_review', cellStyle: { background: { color: '#F0F5FC' } } },
+            { text: '一单一评，唯一约束防重复评价并驱动技师评分重算', cellStyle: { background: { color: '#F0F5FC' } } },
+          ],
+          ['t_mem_member + 余额/积分流水', '储值与积分，乐观锁 + 条件更新防并发穿底'],
+          ['flyway_schema_history', 'V1–V15 全 success，迁移可重复执行、可回滚追溯'],
+        ]}
+      />
+      <Box style={{ background: '#0E3F8C', borderRadius: 10, padding: 14, height: 92, justifyContent: 'center' }}>
+        <Text style={{ fontSize: 20, color: '#FFFFFF', lineHeight: 1.65 }}>
+          把唯一性、按日序号、幂等键交给数据库而不是应用判断：应用层的检查可以被并发绕过，
+          数据库约束不会——这是五个已修复缺陷中最主要的教训。
+        </Text>
+      </Box>
+    </Box>
+  </Box>
+  <Box style={{ height: 60, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 40, paddingRight: 40 }}>
+    <Text style={{ fontSize: 15, color: '#8B97A8' }}>S26051198 骆杰 · 软件架构课程大作业</Text>
+    <Text style={{ fontSize: 16, color: '#0E3F8C', fontWeight: 'bold' }}>09 / 22</Text>
+  </Box>
+</Slide>

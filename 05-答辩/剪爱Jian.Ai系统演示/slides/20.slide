@@ -1,0 +1,73 @@
+<Slide style={{ width: '1280px', height: '720px', padding: 0, background: '#FFFFFF' }}>
+  <Box style={{ height: 80, background: '#0E3F8C', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 40, paddingRight: 40 }}>
+    <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#FFFFFF' }}>端到端验证结果</Text>
+    <Text style={{ fontSize: 18, color: '#DCE6F5' }}>05 质量验证与总结</Text>
+  </Box>
+  <Box style={{ height: 580, flexDirection: 'row', gap: 24, paddingLeft: 40, paddingRight: 40, paddingTop: 22, paddingBottom: 22 }}>
+    <Box style={{ width: 380, background: '#0E3F8C', borderRadius: 14, alignItems: 'center', justifyContent: 'center', flexDirection: 'column', padding: 18 }}>
+      <Text style={{ fontSize: 140, fontWeight: 'bold', color: '#FFFFFF' }}>160</Text>
+      <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#FFC107' }}>项端到端验证全绿</Text>
+      <Box style={{ height: 14 }} />
+      <Text style={{ fontSize: 19, color: '#DCE6F5', lineHeight: 1.7, textAlign: 'center' }}>
+        9 个脚本 · 0 失败
+        <br />
+        另含域单元测试 131 个全绿
+      </Text>
+    </Box>
+    <Box style={{ flex: 1, flexDirection: 'column', gap: 14 }}>
+      <Box style={{ flexDirection: 'row', gap: 14, height: 100 }}>
+        <Box style={{ flex: 1, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 12, alignItems: 'center', justifyContent: 'center', flexDirection: 'column' }}>
+          <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#1E4FA8' }}>18/18</Text>
+          <Text style={{ fontSize: 16, color: '#4A5568' }}>主链路 e2e</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 12, alignItems: 'center', justifyContent: 'center', flexDirection: 'column' }}>
+          <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#1E4FA8' }}>17/17</Text>
+          <Text style={{ fontSize: 16, color: '#4A5568' }}>排队叫号</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 12, alignItems: 'center', justifyContent: 'center', flexDirection: 'column' }}>
+          <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#1E4FA8' }}>27/27</Text>
+          <Text style={{ fontSize: 16, color: '#4A5568' }}>会员储值</Text>
+        </Box>
+      </Box>
+      <Box style={{ flexDirection: 'row', gap: 14, height: 100 }}>
+        <Box style={{ flex: 1, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 12, alignItems: 'center', justifyContent: 'center', flexDirection: 'column' }}>
+          <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#1E4FA8' }}>28/28</Text>
+          <Text style={{ fontSize: 16, color: '#4A5568' }}>经营报表</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 12, alignItems: 'center', justifyContent: 'center', flexDirection: 'column' }}>
+          <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#1E4FA8' }}>15/15</Text>
+          <Text style={{ fontSize: 16, color: '#4A5568' }}>支付子域</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 12, alignItems: 'center', justifyContent: 'center', flexDirection: 'column' }}>
+          <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#1E4FA8' }}>11/11</Text>
+          <Text style={{ fontSize: 16, color: '#4A5568' }}>评价子域</Text>
+        </Box>
+      </Box>
+      <Box style={{ flexDirection: 'row', gap: 14, height: 100 }}>
+        <Box style={{ flex: 1, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 12, alignItems: 'center', justifyContent: 'center', flexDirection: 'column' }}>
+          <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#1E4FA8' }}>13/13</Text>
+          <Text style={{ fontSize: 16, color: '#4A5568' }}>定时任务</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 12, alignItems: 'center', justifyContent: 'center', flexDirection: 'column' }}>
+          <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#1E4FA8' }}>9/9</Text>
+          <Text style={{ fontSize: 16, color: '#4A5568' }}>消息表 outbox</Text>
+        </Box>
+        <Box style={{ flex: 1, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 10, padding: 12, alignItems: 'center', justifyContent: 'center', flexDirection: 'column' }}>
+          <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#1E4FA8' }}>22/22</Text>
+          <Text style={{ fontSize: 16, color: '#4A5568' }}>前后端联调</Text>
+        </Box>
+      </Box>
+      <Box style={{ background: '#0E3F8C', borderRadius: 10, padding: 14, height: 118, justifyContent: 'center' }}>
+        <Text style={{ fontSize: 18, color: '#FFFFFF', lineHeight: 1.6 }}>
+          验证不是「跑通主流程」：脚本会真实查库、查 Redis、查 Broker 做交叉校验。
+          五个缺陷（序号竞态、终态占位、锁生命周期、并发重试、迁移漏表）
+          正是这样被端到端暴露的——它们在编译期与启动期都完全静默。
+        </Text>
+      </Box>
+    </Box>
+  </Box>
+  <Box style={{ height: 60, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 40, paddingRight: 40 }}>
+    <Text style={{ fontSize: 15, color: '#8B97A8' }}>S26051198 骆杰 · 软件架构课程大作业</Text>
+    <Text style={{ fontSize: 16, color: '#0E3F8C', fontWeight: 'bold' }}>20 / 22</Text>
+  </Box>
+</Slide>

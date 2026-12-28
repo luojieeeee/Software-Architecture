@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ==========================================================
+  剪爱（Jian.Ai）· 经营报表模块 jianai-report
+
+  对应功能需求：FR-07 经营报表（营业额、技师业绩、服务占比）
+  复杂度场景：C4 统计可视化（管理员端 KPI 卡 + 柱状图 + 环形图）
+
+  权限（C1 数据级隔离）：manager 角色只能看自己门店的报表，
+        数据过滤在 application 层统一追加 store_id 条件。
+  ==========================================================
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.jianai</groupId>
+        <artifactId>jianai-backend</artifactId>
+        <version>0.1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>jianai-report</artifactId>
+    <name>Jian.Ai Report</name>
+    <description>经营报表模块：营业额 / 技师业绩 / 服务占比（MVP 阶段完成骨架）</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.jianai</groupId>
+            <artifactId>jianai-common</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+        </dependency>
+    </dependencies>
+
+</project>

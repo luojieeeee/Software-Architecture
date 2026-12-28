@@ -1,0 +1,22 @@
+<Slide style={{ width: '1280px', height: '720px', padding: 0, background: '#FFFFFF' }}>
+  <Box style={{ position: 'relative', width: '100%', height: '100%' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 420, height: '100%', background: '#0E3F8C' }} />
+    <Box style={{ position: 'relative', zIndex: 3, width: '100%', height: '100%', flexDirection: 'row' }}>
+      <Box style={{ width: 420, paddingLeft: 60, paddingTop: 210, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 200, fontWeight: 'bold', color: '#FFFFFF' }}>03</Text>
+        <Text style={{ fontSize: 30, color: '#FFC107', letterSpacing: 3 }}>CHAPTER 03</Text>
+      </Box>
+      <Box style={{ flex: 1, paddingLeft: 70, paddingRight: 60, paddingTop: 220, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 52, fontWeight: 'bold', color: '#0E3F8C' }}>关键技术决策</Text>
+        <Box style={{ height: 30 }} />
+        <Text style={{ fontSize: 26, color: '#1A2230', lineHeight: 1.85 }}>
+          四个难点与它们的解法：状态如何流转、
+          <br />
+          并发时段如何不被超卖、权限如何下沉、
+          <br />
+          异步消息如何保证不丢不重。
+        </Text>
+      </Box>
+    </Box>
+  </Box>
+</Slide>

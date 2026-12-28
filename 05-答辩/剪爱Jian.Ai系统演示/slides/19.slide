@@ -1,0 +1,22 @@
+<Slide style={{ width: '1280px', height: '720px', padding: 0, background: '#FFFFFF' }}>
+  <Box style={{ position: 'relative', width: '100%', height: '100%' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 420, height: '100%', background: '#0E3F8C' }} />
+    <Box style={{ position: 'relative', zIndex: 3, width: '100%', height: '100%', flexDirection: 'row' }}>
+      <Box style={{ width: 420, paddingLeft: 60, paddingTop: 210, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 200, fontWeight: 'bold', color: '#FFFFFF' }}>05</Text>
+        <Text style={{ fontSize: 30, color: '#FFC107', letterSpacing: 3 }}>CHAPTER 05</Text>
+      </Box>
+      <Box style={{ flex: 1, paddingLeft: 70, paddingRight: 60, paddingTop: 220, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 52, fontWeight: 'bold', color: '#0E3F8C' }}>质量验证与总结</Text>
+        <Box style={{ height: 30 }} />
+        <Text style={{ fontSize: 26, color: '#1A2230', lineHeight: 1.85 }}>
+          用证据回答「凭什么说它是对的」：
+          <br />
+          端到端脚本、域单元测试、
+          <br />
+          以及被真实暴露并修复的五个缺陷。
+        </Text>
+      </Box>
+    </Box>
+  </Box>
+</Slide>

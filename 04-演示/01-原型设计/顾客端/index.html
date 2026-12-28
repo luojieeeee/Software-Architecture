@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>剪爱 · 顾客端原型</title>
+<style>
+/* ============ 剪爱 Design Token ============ */
+:root{
+  /* 主色：品牌橙红（理发行业活力感，且符合中式"喜庆"心理） */
+  --c-primary:#FF6B35;
+  --c-primary-dark:#E85A24;
+  --c-primary-light:#FFF1EA;
+  /* 辅助色 */
+  --c-success:#22C55E; --c-warning:#F59E0B; --c-danger:#EF4444;
+  --c-info:#3B82F6;    --c-gray:#9CA3AF;
+  /* 中性色 */
+  --t-1:#1F2937; --t-2:#4B5563; --t-3:#9CA3AF; --t-4:#D1D5DB;
+  --bg-page:#F5F6F8; --bg-card:#FFFFFF; --bg-line:#EEF0F3;
+  /* 圆角 / 间距 / 阴影 */
+  --r-s:8px; --r-m:12px; --r-l:16px; --r-xl:20px;
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px;
+  --sh-1:0 1px 3px rgba(0,0,0,.06);
+  --sh-2:0 4px 12px rgba(0,0,0,.08);
+  --sh-3:0 8px 24px rgba(0,0,0,.12);
+  /* 字号 */
+  --fs-xs:11px; --fs-sm:13px; --fs-md:15px; --fs-lg:17px; --fs-xl:20px; --fs-2xl:24px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:#E5E7EB; color:var(--t-1); display:flex; justify-content:center;
+  min-height:100vh; padding:24px 0;
+}
+/* 手机外壳 */
+.phone{
+  width:375px; height:812px; background:var(--bg-page); border-radius:32px;
+  box-shadow:var(--sh-3); overflow:hidden; position:relative; display:flex; flex-direction:column;
+  border:8px solid #1F2937;
+}
+/* 状态栏 */
+.statusbar{
+  height:44px; display:flex; align-items:center; justify-content:space-between;
+  padding:0 20px; font-size:var(--fs-sm); font-weight:600; flex-shrink:0; color:var(--t-1);
+  background:var(--bg-card);
+}
+/* 顶部导航 */
+.navbar{
+  height:48px; display:flex; align-items:center; padding:0 var(--sp-4);
+  background:var(--bg-card); flex-shrink:0; border-bottom:1px solid var(--bg-line);
+  position:relative;
+}
+.navbar .back{
+  width:28px;height:28px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:20px;color:var(--t-1);border-radius:50%;
+}
+.navbar .back:active{background:var(--bg-page);}
+.navbar .title{font-size:var(--fs-lg);font-weight:600;position:absolute;left:50%;transform:translateX(-50%);}
+.navbar .right{margin-left:auto;font-size:var(--fs-sm);color:var(--t-2);cursor:pointer;}
+/* 内容滚动区 */
+.screen{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;}
+.screen::-webkit-scrollbar{width:0;}
+/* 底部 TabBar */
+.tabbar{
+  height:56px; display:flex; background:var(--bg-card); flex-shrink:0;
+  border-top:1px solid var(--bg-line); padding-bottom:env(safe-area-inset-bottom);
+}
+.tabbar .tab{
+  flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:2px; font-size:var(--fs-xs); color:var(--t-3); cursor:pointer;
+}
+.tabbar .tab.active{color:var(--c-primary);}
+.tabbar .tab .ico{font-size:20px;line-height:1;}
+/* 通用组件 */
+.card{background:var(--bg-card);border-radius:var(--r-m);padding:var(--sp-4);margin:var(--sp-3) var(--sp-4);box-shadow:var(--sh-1);}
+.btn{
+  display:flex;align-items:center;justify-content:center;height:44px;border-radius:22px;
+  background:var(--c-primary);color:#fff;font-size:var(--fs-md);font-weight:600;
+  cursor:pointer;border:none;transition:.15s;user-select:none;
+}
+.btn:active{background:var(--c-primary-dark);transform:scale(.98);}
+.btn.block{width:100%;}
+.btn.ghost{background:var(--c-primary-light);color:var(--c-primary);}
+.btn.disabled{background:var(--t-4);color:#fff;pointer-events:none;}
+.btn-sm{
+  height:30px;padding:0 14px;border-radius:15px;font-size:var(--fs-sm);font-weight:500;
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.15s;
+}
+.btn-sm.pri{background:var(--c-primary);color:#fff;}
+.btn-sm.line{border:1px solid var(--c-primary);color:var(--c-primary);background:#fff;}
+.btn-sm.gray{border:1px solid var(--t-4);color:var(--t-2);background:#fff;}
+.tag{
+  display:inline-flex;align-items:center;padding:2px 8px;border-radius:6px;
+  font-size:var(--fs-xs);font-weight:500;
+}
+.tag.info{background:#EFF6FF;color:var(--c-info);}
+.tag.warn{background:#FEF3C7;color:#B45309;}
+.tag.ok{background:#DCFCE7;color:#15803D;}
+.tag.dang{background:#FEE2E2;color:#B91C1C;}
+.tag.gray{background:#F3F4F6;color:var(--t-2);}
+.divider{height:1px;background:var(--bg-line);margin:var(--sp-4) 0;}
+.row{display:flex;align-items:center;}
+.between{display:flex;align-items:center;justify-content:space-between;}
+.price{color:var(--c-primary);font-weight:700;}
+.muted{color:var(--t-3);font-size:var(--fs-sm);}
+/* 骨架屏 */
+.sk{background:linear-gradient(90deg,#f0f1f3 25%,#e6e8eb 37%,#f0f1f3 63%);background-size:400% 100%;animation:shimmer 1.4s infinite;border-radius:6px;}
+@keyframes shimmer{0%{background-position:100% 0}100%{background-position:-100% 0}}
+/* Toast */
+.toast{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.9);
+  background:rgba(0,0,0,.82);color:#fff;padding:12px 20px;border-radius:var(--r-m);
+  font-size:var(--fs-sm);opacity:0;pointer-events:none;transition:.2s;z-index:99;text-align:center;max-width:70%;
+}
+.toast.show{opacity:1;transform:translate(-50%,-50%) scale(1);}
+/* 底部固定操作栏 */
+.actionbar{
+  position:absolute;left:0;right:0;bottom:0;background:var(--bg-card);
+  padding:var(--sp-3) var(--sp-4) calc(var(--sp-3) + env(safe-area-inset-bottom));
+  border-top:1px solid var(--bg-line);display:flex;align-items:center;gap:var(--sp-3);z-index:10;
+}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+  <div class="statusbar">
+    <span>9:41</span>
+    <span style="letter-spacing:2px">●●●●  ᯤ  ▮</span>
+  </div>
+  <div id="app" style="flex:1;display:flex;flex-direction:column;overflow:hidden;"></div>
+  <div class="toast" id="toast"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

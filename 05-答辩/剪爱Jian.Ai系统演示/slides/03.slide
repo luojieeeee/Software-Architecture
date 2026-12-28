@@ -1,0 +1,22 @@
+<Slide style={{ width: '1280px', height: '720px', padding: 0, background: '#FFFFFF' }}>
+  <Box style={{ position: 'relative', width: '100%', height: '100%' }}>
+    <Box style={{ position: 'absolute', top: 0, left: 0, width: 420, height: '100%', background: '#0E3F8C' }} />
+    <Box style={{ position: 'relative', zIndex: 3, width: '100%', height: '100%', flexDirection: 'row' }}>
+      <Box style={{ width: 420, paddingLeft: 60, paddingTop: 210, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 200, fontWeight: 'bold', color: '#FFFFFF' }}>01</Text>
+        <Text style={{ fontSize: 30, color: '#FFC107', letterSpacing: 3 }}>CHAPTER 01</Text>
+      </Box>
+      <Box style={{ flex: 1, paddingLeft: 70, paddingRight: 60, paddingTop: 220, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 52, fontWeight: 'bold', color: '#0E3F8C' }}>项目概览与需求</Text>
+        <Box style={{ height: 30 }} />
+        <Text style={{ fontSize: 26, color: '#1A2230', lineHeight: 1.85 }}>
+          回答三个问题：这个系统为谁解决什么问题、
+          <br />
+          功能边界划在哪里、以及任务书要求的复杂度
+          <br />
+          场景分别落在哪个模块上。
+        </Text>
+      </Box>
+    </Box>
+  </Box>
+</Slide>

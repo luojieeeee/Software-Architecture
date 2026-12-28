@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ==========================================================
+  剪爱（Jian.Ai）· 技师模块 jianai-barber
+
+  对应功能需求：FR-02 技师管理（技师档案、职级、可约时段）
+  复杂度场景：C2（技师在岗状态影响可约时段计算）
+
+  与 jianai-appointment 的关系：
+    barber 提供「可约时段」计算能力，appointment 消费之。
+    依赖方向单向：appointment -> barber，barber 不得反向依赖。
+  ==========================================================
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.jianai</groupId>
+        <artifactId>jianai-backend</artifactId>
+        <version>0.1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>jianai-barber</artifactId>
+    <name>Jian.Ai Barber</name>
+    <description>技师模块：技师档案 / 职级 / 可约时段（MVP 纵切链路第二环）</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.jianai</groupId>
+            <artifactId>jianai-common</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+        </dependency>
+    </dependencies>
+
+</project>

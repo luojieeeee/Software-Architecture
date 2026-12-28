@@ -1,0 +1,66 @@
+<Slide style={{ width: '1280px', height: '720px', padding: 0, background: '#FFFFFF' }}>
+  <Box style={{ height: 80, background: '#0E3F8C', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 40, paddingRight: 40 }}>
+    <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#FFFFFF' }}>功能需求与复杂度场景</Text>
+    <Text style={{ fontSize: 18, color: '#DCE6F5' }}>01 项目概览与需求</Text>
+  </Box>
+  <Box style={{ height: 580, paddingLeft: 40, paddingRight: 40, paddingTop: 22, paddingBottom: 22, flexDirection: 'column', gap: 14 }}>
+    <Box style={{ flexDirection: 'row', gap: 18, height: 204 }}>
+      <Box style={{ flex: 1, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 12, padding: 14, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 44, fontWeight: 'bold', color: '#1E4FA8' }}>7</Text>
+        <Box style={{ height: 6 }} />
+        <Text style={{ fontSize: 23, fontWeight: 'bold', color: '#0E3F8C' }}>一级功能模块</Text>
+        <Box style={{ height: 8 }} />
+        <Text style={{ fontSize: 19, color: '#4A5568', lineHeight: 1.6 }}>
+          store / barber / appointment
+          <br />
+          member / service / queue / report
+        </Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 12, padding: 14, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 44, fontWeight: 'bold', color: '#1E4FA8' }}>21</Text>
+        <Box style={{ height: 6 }} />
+        <Text style={{ fontSize: 23, fontWeight: 'bold', color: '#0E3F8C' }}>功能需求条目</Text>
+        <Box style={{ height: 8 }} />
+        <Text style={{ fontSize: 19, color: '#4A5568', lineHeight: 1.6 }}>
+          每模块 3 条 FR，覆盖建档、
+          <br />
+          预约、支付、评价、排队与储值
+        </Text>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 18, height: 204 }}>
+      <Box style={{ flex: 1, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 12, padding: 14, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 44, fontWeight: 'bold', color: '#1E4FA8' }}>4</Text>
+        <Box style={{ height: 6 }} />
+        <Text style={{ fontSize: 23, fontWeight: 'bold', color: '#0E3F8C' }}>角色类型</Text>
+        <Box style={{ height: 8 }} />
+        <Text style={{ fontSize: 19, color: '#4A5568', lineHeight: 1.6 }}>
+          customer / barber / manager
+          <br />
+          / admin，权限下沉到数据行级
+        </Text>
+      </Box>
+      <Box style={{ flex: 1, background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 12, padding: 14, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 44, fontWeight: 'bold', color: '#D9534F' }}>C1–C4</Text>
+        <Box style={{ height: 6 }} />
+        <Text style={{ fontSize: 23, fontWeight: 'bold', color: '#0E3F8C' }}>复杂度场景全覆盖</Text>
+        <Box style={{ height: 8 }} />
+        <Text style={{ fontSize: 19, color: '#4A5568', lineHeight: 1.6 }}>
+          C1 多角色权限 / C2 状态流转
+          <br />
+          C3 异步消息 / C4 统计可视化
+        </Text>
+      </Box>
+    </Box>
+    <Box style={{ background: '#0E3F8C', borderRadius: 10, padding: 14, height: 96, justifyContent: 'center' }}>
+      <Text style={{ fontSize: 20, color: '#FFFFFF', lineHeight: 1.6 }}>
+        四项复杂度全部落到真实模块并留有验证脚本：系统的难点不在「页面数量」，
+        而在并发正确性、状态一致性与可靠异步——第三章逐一展开这三项的解决办法。
+      </Text>
+    </Box>
+  </Box>
+  <Box style={{ height: 60, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 40, paddingRight: 40 }}>
+    <Text style={{ fontSize: 15, color: '#8B97A8' }}>S26051198 骆杰 · 软件架构课程大作业</Text>
+    <Text style={{ fontSize: 16, color: '#0E3F8C', fontWeight: 'bold' }}>05 / 22</Text>
+  </Box>
+</Slide>

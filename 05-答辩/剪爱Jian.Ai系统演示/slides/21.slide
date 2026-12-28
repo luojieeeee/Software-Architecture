@@ -1,0 +1,51 @@
+<Slide style={{ width: '1280px', height: '720px', padding: 0, background: '#FFFFFF' }}>
+  <Box style={{ height: 80, background: '#0E3F8C', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 40, paddingRight: 40 }}>
+    <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#FFFFFF' }}>项目总结与创新点</Text>
+    <Text style={{ fontSize: 18, color: '#DCE6F5' }}>05 质量验证与总结</Text>
+  </Box>
+  <Box style={{ height: 580, flexDirection: 'row', gap: 24, paddingLeft: 40, paddingRight: 40, paddingTop: 22, paddingBottom: 22 }}>
+    <Box style={{ width: 700, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 12, padding: 24, flexDirection: 'column' }}>
+      <Text style={{ fontSize: 28, fontWeight: 'bold', color: '#0E3F8C' }}>三条主线与它们落地的证据</Text>
+      <Box style={{ height: 16 }} />
+      <Text style={{ fontSize: 21, color: '#1A2230', lineHeight: 1.78 }}>
+        <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>架构驱动　</span>
+        五视图（逻辑/数据/开发/运行/物理）+ 11 条 ADR + 15 条一致性追溯，
+        需求、设计、代码三者可双向追溯，不是先写代码后补文档。
+      </Text>
+      <Box style={{ height: 14 }} />
+      <Text style={{ fontSize: 21, color: '#1A2230', lineHeight: 1.78 }}>
+        <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>工程闭环　</span>
+        5 个缺陷全部先被端到端脚本复现、再修、再回归；
+        Flyway 保证迁移可重复执行，验证脚本可一键重跑。
+      </Text>
+      <Box style={{ height: 14 }} />
+      <Text style={{ fontSize: 21, color: '#1A2230', lineHeight: 1.78 }}>
+        <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>开发提效　</span>
+        3 个 AI 开发 Skill（脚手架 / 模块生成 / 架构文档反向同步）
+        配可执行检查脚本，6 条使用记录可查。
+      </Text>
+      <Box style={{ flex: 1 }} />
+      <Box style={{ background: '#0E3F8C', borderRadius: 8, padding: 14 }}>
+        <Text style={{ fontSize: 20, color: '#FFFFFF', lineHeight: 1.7 }}>
+          最核心的体会：把约束放在正确的位置——并发靠数据库唯一索引、
+          可靠靠本地消息表、权限靠数据行级过滤、统计口径靠唯一定义处。
+        </Text>
+      </Box>
+    </Box>
+    <Box style={{ flex: 1, flexDirection: 'column', gap: 16 }}>
+      <Image src="assets/_admin_reports.png" style={{ width: '100%', height: 336, objectFit: 'cover', borderRadius: 12, border: '1px solid #D6DCE5' }} />
+      <Box style={{ flex: 1, background: '#E8EFF8', borderRadius: 12, padding: 18, flexDirection: 'column' }}>
+        <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C' }}>经营报表</Text>
+        <Box style={{ height: 10 }} />
+        <Text style={{ fontSize: 19, color: '#4A5568', lineHeight: 1.65 }}>
+          营收趋势、品类占比与技师排行，
+          口径统一且经过缓存命中/失效验证。
+        </Text>
+      </Box>
+    </Box>
+  </Box>
+  <Box style={{ height: 60, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 40, paddingRight: 40 }}>
+    <Text style={{ fontSize: 15, color: '#8B97A8' }}>S26051198 骆杰 · 软件架构课程大作业</Text>
+    <Text style={{ fontSize: 16, color: '#0E3F8C', fontWeight: 'bold' }}>21 / 22</Text>
+  </Box>
+</Slide>

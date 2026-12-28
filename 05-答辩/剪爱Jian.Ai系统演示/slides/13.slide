@@ -1,0 +1,68 @@
+<Slide style={{ width: '1280px', height: '720px', padding: 0, background: '#FFFFFF' }}>
+  <Box style={{ height: 80, background: '#0E3F8C', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 40, paddingRight: 40 }}>
+    <Text style={{ fontSize: 36, fontWeight: 'bold', color: '#FFFFFF' }}>三层防超卖</Text>
+    <Text style={{ fontSize: 18, color: '#DCE6F5' }}>03 关键技术决策</Text>
+  </Box>
+  <Box style={{ height: 580, flexDirection: 'row', gap: 26, paddingLeft: 40, paddingRight: 40, paddingTop: 22, paddingBottom: 22 }}>
+    <Box style={{ width: 330, background: '#0E3F8C', borderRadius: 14, alignItems: 'center', justifyContent: 'center', flexDirection: 'column', padding: 20 }}>
+      <Text style={{ fontSize: 200, fontWeight: 'bold', color: '#FFFFFF' }}>3</Text>
+      <Text style={{ fontSize: 30, fontWeight: 'bold', color: '#FFC107' }}>层防线</Text>
+      <Box style={{ height: 16 }} />
+      <Text style={{ fontSize: 19, color: '#DCE6F5', lineHeight: 1.7, textAlign: 'center' }}>
+        并发冲突返回
+        <br />
+        业务码 1001
+      </Text>
+    </Box>
+    <Box style={{ flex: 1, flexDirection: 'column', gap: 14 }}>
+      <Box style={{ background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 12, padding: 16, height: 132, flexDirection: 'row', gap: 16, alignItems: 'center' }}>
+        <Box style={{ width: 54, height: 54, background: '#1E4FA8', borderRadius: 10, alignItems: 'center', justifyContent: 'center' }}>
+          <Text style={{ fontSize: 28, fontWeight: 'bold', color: '#FFFFFF' }}>1</Text>
+        </Box>
+        <Box style={{ flex: 1, flexDirection: 'column' }}>
+          <Text style={{ fontSize: 23, fontWeight: 'bold', color: '#0E3F8C' }}>Redis 分布式锁</Text>
+          <Box style={{ height: 6 }} />
+          <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.6 }}>
+            锁住「技师 + 日期 + 时段」，成功后在事务提交后释放；
+            TTL 10s 仅用于兜底悬挂。
+          </Text>
+        </Box>
+      </Box>
+      <Box style={{ background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 12, padding: 16, height: 132, flexDirection: 'row', gap: 16, alignItems: 'center' }}>
+        <Box style={{ width: 54, height: 54, background: '#1E4FA8', borderRadius: 10, alignItems: 'center', justifyContent: 'center' }}>
+          <Text style={{ fontSize: 28, fontWeight: 'bold', color: '#FFFFFF' }}>2</Text>
+        </Box>
+        <Box style={{ flex: 1, flexDirection: 'column' }}>
+          <Text style={{ fontSize: 23, fontWeight: 'bold', color: '#0E3F8C' }}>内存冲突预检</Text>
+          <Box style={{ height: 6 }} />
+          <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.6 }}>
+            事务内查询同技师同时段「活跃态」预约，命中即拒绝；
+            排除终态，避免已取消单占位。
+          </Text>
+        </Box>
+      </Box>
+      <Box style={{ background: '#F0F5FC', border: '1px solid #D6DCE5', borderRadius: 12, padding: 16, height: 132, flexDirection: 'row', gap: 16, alignItems: 'center' }}>
+        <Box style={{ width: 54, height: 54, background: '#D9534F', borderRadius: 10, alignItems: 'center', justifyContent: 'center' }}>
+          <Text style={{ fontSize: 28, fontWeight: 'bold', color: '#FFFFFF' }}>3</Text>
+        </Box>
+        <Box style={{ flex: 1, flexDirection: 'column' }}>
+          <Text style={{ fontSize: 23, fontWeight: 'bold', color: '#0E3F8C' }}>数据库唯一索引 uk_active_slot</Text>
+          <Box style={{ height: 6 }} />
+          <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.6 }}>
+            生成列只在活跃态(0/1/2)非空，终态自动释放时段（V10）。
+          </Text>
+        </Box>
+      </Box>
+      <Box style={{ background: '#0E3F8C', borderRadius: 10, padding: 14, height: 92, justifyContent: 'center' }}>
+        <Text style={{ fontSize: 19, color: '#FFFFFF', lineHeight: 1.6 }}>
+          三层不是「更保险」的堆砌：它们分别对应进程间、事务内、持久化三个失效域——
+          前两层都可能被绕过，数据库约束不会。
+        </Text>
+      </Box>
+    </Box>
+  </Box>
+  <Box style={{ height: 60, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 40, paddingRight: 40 }}>
+    <Text style={{ fontSize: 15, color: '#8B97A8' }}>S26051198 骆杰 · 软件架构课程大作业</Text>
+    <Text style={{ fontSize: 16, color: '#0E3F8C', fontWeight: 'bold' }}>13 / 22</Text>
+  </Box>
+</Slide>

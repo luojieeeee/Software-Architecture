@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ==========================================================
+  剪爱（Jian.Ai）· 预约模块 jianai-appointment
+
+  对应功能需求：FR-03 预约管理（创建/确认/取消/完成/爽约）
+  复杂度场景：**C2 状态流转 + C3 异步消息**（本项目的核心场景）
+
+  为什么需要 Redis 和 RabbitMQ：
+    - Redis      ：预约时段抢占锁（防超卖，见 04-数据架构视图.md §4.6.2）
+    - RabbitMQ   ：预约创建成功后的短信/站内通知异步化（ADR-005）
+
+  状态机（6 态，与原型/数据视图/Skill 三方一致）：
+    待确认(PENDING) → 已确认(CONFIRMED) → 服务中(IN_SERVICE) → 已完成(COMPLETED)
+          │                  │                    │
+          └→ 已取消(CANCELED) └→ 已爽约(NO_SHOW)
+    退款属支付单生命周期，**不**属于预约状态（见 04-数据架构视图.md §4.6.3）
+  ==========================================================
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.jianai</groupId>
+        <artifactId>jianai-backend</artifactId>
+        <version>0.1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>jianai-appointment</artifactId>
+    <name>Jian.Ai Appointment</name>
+    <description>预约模块：预约生命周期 / 并发防超卖 / 异步通知（MVP 纵切链路核心）</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.jianai</groupId>
+            <artifactId>jianai-member</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.jianai</groupId>
+            <artifactId>jianai-queue</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.jianai</groupId>
+            <artifactId>jianai-common</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+        </dependency>
+
+        <!-- C3 异步：Redis 分布式锁（防超卖第一道防线） -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-redis</artifactId>
+        </dependency>
+
+        <!-- C3 异步：消息队列（预约通知 / 死信队列） -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-amqp</artifactId>
+        </dependency>
+
+        <!-- 依赖 barber：查询可约技师；方向单向 appointment -> barber -->
+        <dependency>
+            <groupId>com.jianai</groupId>
+            <artifactId>jianai-barber</artifactId>
+        </dependency>
+
+        <!--
+          依赖 store：可约时段计算需要门店营业时间。
+          依赖 service：时段长度由服务项目时长决定。
+
+          依赖方向说明（避免循环）：
+            appointment -> {barber, store, service}
+            appointment <- (无)  ← 任何模块都不得反向依赖 appointment
+          这样形成单向图，Maven 能正确排序构建顺序。
+        -->
+        <dependency>
+            <groupId>com.jianai</groupId>
+            <artifactId>jianai-store</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.jianai</groupId>
+            <artifactId>jianai-service</artifactId>
+        </dependency>
+    </dependencies>
+
+</project>
